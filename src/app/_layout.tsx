@@ -40,7 +40,7 @@ function ThemedStack() {
         }}
       >
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="booking-success" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="booking/[id]" options={{ animation: "fade", gestureEnabled: false }} />
         <Stack.Screen name="admin" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
       </Stack>
     </>

@@ -1,1 +1,3 @@
-export default function Stub() { return null; }
+import { PrescriptionsScreen } from '@/features/prescriptions/PrescriptionsScreen';
+
+export default PrescriptionsScreen;

@@ -1,1 +1,3 @@
-export default function Stub() { return null; }
+import { ProfileScreen } from '@/features/profile/ProfileScreen';
+
+export default ProfileScreen;

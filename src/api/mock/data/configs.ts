@@ -34,7 +34,7 @@ const chips = [
 
 const quickActions = [
   { id: 'book', label: 'Book visit', icon: 'calendar', route: '/doctors' },
-  { id: 'rx', label: 'Prescriptions', icon: 'document-text', route: '/prescriptions' },
+  { id: 'rx', label: 'Medicines', icon: 'document-text', route: '/prescriptions' },
   { id: 'remind', label: 'Reminders', icon: 'alarm', route: '/prescriptions' },
   { id: 'family', label: 'Family', icon: 'people', route: '/profile' },
 ];
@@ -101,7 +101,7 @@ export const NORMAL_CONFIG = {
     {
       id: 'doctors',
       type: 'doctor_carousel',
-      background: { kind: 'gradient', value: '#E3F2EF,#F6F7F4' },
+      background: { kind: 'gradient', value: '@secondary,@background' },
       title: 'Doctors at your clinic',
       titleI18n: { hi: 'आपके क्लिनिक के डॉक्टर', te: 'మీ క్లినిక్ డాక్టర్లు' },
       items: doctorItems,
@@ -179,7 +179,7 @@ export const FESTIVAL_CONFIG = {
       id: 'festival-packages',
       type: 'service_grid',
       columns: 2,
-      background: { kind: 'gradient', value: '#FFF1DC,#FFF9F0' },
+      background: { kind: 'gradient', value: '@secondary,@background' },
       title: 'Festival family packages',
       titleI18n: { hi: 'त्योहार परिवार पैकेज', te: 'పండుగ కుటుంబ ప్యాకేజీలు' },
       items: [
@@ -222,3 +222,6 @@ export const FESTIVAL_CONFIG = {
     },
   ],
 };
+
+/** Brand colours an admin may pick in the in-app config editor (server-side data). */
+export const ADMIN_PRIMARY_SWATCHES = ['#0F766E', '#B4400C', '#1D4ED8', '#7C3AED', '#BE185D', '#15803D'];

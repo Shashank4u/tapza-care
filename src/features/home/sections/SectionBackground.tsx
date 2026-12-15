@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { SectionBackground as Bg } from '@/api/types';
 import { resolveColorToken, type ThemeColors } from '@/theme/buildTheme';
+import { withAlpha } from '@/theme/color';
 import { useTheme } from '@/theme/ThemeProvider';
 
 /**
@@ -50,7 +51,14 @@ export function SectionBackground({ background, imageOverlay }: { background: Bg
           cachePolicy="memory-disk"
           onError={() => setImageFailed(true)}
         />
-        {imageOverlay ? <View style={[StyleSheet.absoluteFill, { backgroundColor: theme.colors.scrim }]} /> : null}
+        {imageOverlay ? (
+          // Bottom-weighted scrim: the photo stays visible up top, text below stays readable.
+          <LinearGradient
+            colors={[withAlpha(theme.colors.shadow, 0.05), withAlpha(theme.colors.shadow, 0.35), withAlpha(theme.colors.shadow, 0.78)]}
+            locations={[0, 0.4, 1]}
+            style={StyleSheet.absoluteFill}
+          />
+        ) : null}
       </View>
     );
   }

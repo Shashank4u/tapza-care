@@ -1,9 +1,8 @@
-import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
-  useAnimatedReaction,
   useAnimatedStyle,
   useSharedValue,
   withDelay,
@@ -17,6 +16,7 @@ import { contrastRatio, mix } from '@/theme/color';
 import { useTheme, useThemedStyles } from '@/theme/ThemeProvider';
 
 import { useHomeScroll } from '../HomeScrollContext';
+import { revealKey, useRevealStore } from '../revealStore';
 import { parseGradient, SectionBackground } from './SectionBackground';
 
 /** Text colours that stay readable on this section's band. */
@@ -67,16 +67,13 @@ export function SectionShell({ section, children, hideTitle, flush, right }: Pro
   }, [section, theme]);
 
   // Reveal once when the list reports this section as viewable.
+  const key = revealKey(scroll?.version ?? 0, section.id);
+  const delay = useRevealStore((st) => st.delays[key]);
   const progress = useSharedValue(scroll ? 0 : 1);
-  const id = section.id;
-  useAnimatedReaction(
-    () => (scroll ? scroll.revealed.value[id] : undefined),
-    (delay, prev) => {
-      if (delay !== undefined && prev === undefined) {
-        progress.value = withDelay(delay, withTiming(1, { duration: 520, easing: Easing.out(Easing.cubic) }));
-      }
-    },
-  );
+  useEffect(() => {
+    if (delay === undefined) return;
+    progress.set(withDelay(delay, withTiming(1, { duration: 520, easing: Easing.out(Easing.cubic) })));
+  }, [delay, progress]);
   const reveal = useAnimatedStyle(() => ({
     opacity: progress.value,
     transform: [{ translateY: (1 - progress.value) * 28 }, { scale: 0.98 + progress.value * 0.02 }],

@@ -1,1 +1,3 @@
-export default function Stub() { return null; }
+import { VisitsScreen } from '@/features/booking/VisitsScreen';
+
+export default VisitsScreen;
