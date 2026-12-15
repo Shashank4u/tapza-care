@@ -33,10 +33,12 @@ export function BottomSheet({ visible, onClose, header, children, footer, access
   const insets = useSafeAreaInsets();
   const [mounted, setMounted] = useState(visible);
   const translateY = useSharedValue(screenH);
+  // Mount as soon as we become visible (derived state, set during render);
+  // unmount only after the closing animation has finished.
+  if (visible && !mounted) setMounted(true);
 
   useEffect(() => {
     if (visible) {
-      setMounted(true);
       translateY.set(withSpring(0, SPRING));
     } else {
       translateY.set(withTiming(screenH, { duration: 220 }, (done) => {
@@ -59,14 +61,14 @@ export function BottomSheet({ visible, onClose, header, children, footer, access
     onUpdate: (e) => {
       'worklet';
       // Resist upward drag (rubber band), follow downward drag 1:1.
-      translateY.value = e.translationY < 0 ? e.translationY / 6 : e.translationY;
+      translateY.set(e.translationY < 0 ? e.translationY / 6 : e.translationY);
     },
     onDeactivate: (e) => {
       'worklet';
       if (e.translationY > DISMISS_DISTANCE || e.velocityY > DISMISS_VELOCITY) {
         scheduleOnRN(onClose);
       } else {
-        translateY.value = withSpring(0, SPRING);
+        translateY.set(withSpring(0, SPRING));
       }
     },
   });

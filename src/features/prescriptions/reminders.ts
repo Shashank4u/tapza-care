@@ -1,4 +1,5 @@
 import * as Notifications from 'expo-notifications';
+import { AndroidImportance } from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import type { DoseTiming, Prescription } from '@/api/types';
@@ -30,7 +31,7 @@ export async function enableReminders(prescriptions: Prescription[]): Promise<bo
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(CHANNEL, {
       name: 'Medicine reminders',
-      importance: Notifications.AndroidImportance.HIGH,
+      importance: AndroidImportance.HIGH,
     });
   }
   await rescheduleReminders(prescriptions);

@@ -1,5 +1,5 @@
 import { getLocales } from 'expo-localization';
-import i18n from 'i18next';
+import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import type { Language } from '@/state/settingsStore';
@@ -18,6 +18,8 @@ export function deviceLanguage(): Language {
   const code = getLocales()[0]?.languageCode;
   return code === 'hi' || code === 'te' ? code : 'en';
 }
+
+const i18n = createInstance();
 
 void i18n.use(initReactI18next).init({
   resources: { en: { translation: en }, hi: { translation: hi }, te: { translation: te } },
